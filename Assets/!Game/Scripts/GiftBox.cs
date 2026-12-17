@@ -68,7 +68,6 @@ public class GiftBox : MonoBehaviour, IInteractable
         item.transform.SetParent(target, worldPositionStays: false);
         item.transform.localPosition = placementOffset;
         item.transform.localRotation = Quaternion.Euler(placementRotation);
-        item.transform.localScale = Vector3.one;
 
         var col = item.GetComponent<Collider>();
         col.enabled = false;
