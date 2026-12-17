@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private CharacterController _controller;
+    [SerializeField] public AudioSource actionSound;
+    [SerializeField] public AudioSource openCloseSound;
 
     [SerializeField] private float moveSpeed = 6f;
     [SerializeField] private float gravity = -20f;
@@ -196,6 +198,8 @@ public class PlayerController : MonoBehaviour
         var rb = item.GetComponent<Rigidbody>();
         rb.isKinematic = true;
         rb.useGravity = false;
+
+        actionSound.Play();
         return true;
     }
 
@@ -220,6 +224,8 @@ public class PlayerController : MonoBehaviour
         var rb = _heldItem.GetComponent<Rigidbody>();
         rb.isKinematic = false;
         rb.useGravity = true;
+
+        actionSound.Play();
         _heldItem = null;
     }
 
@@ -229,7 +235,7 @@ public class PlayerController : MonoBehaviour
     {
         if (_heldItem != null)
         {
-
+            actionSound.Play();
             _heldItem = null;
         }
     }

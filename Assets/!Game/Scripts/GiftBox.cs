@@ -12,6 +12,7 @@ public class GiftBox : MonoBehaviour, IInteractable
     [SerializeField] private Vector3 placementOffset = Vector3.zero;
     [SerializeField] private Vector3 placementRotation = Vector3.zero;
     [SerializeField] private GameObject vfxGraphSuccess;
+    [SerializeField] private AudioSource succesSound;
 
     private List<GameObject> _storedItems = new();
     private Quaternion _closedRotation;
@@ -36,19 +37,27 @@ public class GiftBox : MonoBehaviour, IInteractable
         if (player.IsHoldingSomething && _isOpen)
         {
             PutItemInside(player);
+            player.actionSound.Play();
             return true;
         }
 
         if (player.IsHoldingSomething && !_isOpen)
         {
             Open();
+            player.openCloseSound.Play();
             return true;
         }
         if (_isOpen)
+        {
             ToggleClose();
-        else
-            Open();
+            player.openCloseSound.Play();
+        }
 
+        else
+        {
+            Open();
+            player.openCloseSound.Play();
+        }
         return true;
     }
 
@@ -113,6 +122,7 @@ public class GiftBox : MonoBehaviour, IInteractable
     private IEnumerator CompleteGift()
     {
         vfxGraphSuccess.SetActive(true);
+        succesSound.Play();
         yield return new WaitForSeconds(2f);
         vfxGraphSuccess.SetActive(false);
     }
