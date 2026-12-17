@@ -138,6 +138,7 @@ MonoBehaviour:
   itemPlacementPoint: {fileID: 7242515213401863577}
   placementOffset: {x: 0, y: 0, z: 0}
   placementRotation: {x: 0, y: 0, z: 0}
+  vfxGraphSuccess: {fileID: 0}
 --- !u!65 &1074572311672337705
 BoxCollider:
   m_ObjectHideFlags: 0

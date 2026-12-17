@@ -11,6 +11,7 @@ public class GiftBox : MonoBehaviour, IInteractable
     public Transform itemPlacementPoint;
     [SerializeField] private Vector3 placementOffset = Vector3.zero;
     [SerializeField] private Vector3 placementRotation = Vector3.zero;
+    [SerializeField] private GameObject vfxGraphSuccess;
 
     private List<GameObject> _storedItems = new();
     private Quaternion _closedRotation;
@@ -60,6 +61,7 @@ public class GiftBox : MonoBehaviour, IInteractable
     {
         GameObject item = player.GetHeldItem();
         Transform target = itemPlacementPoint != null ? itemPlacementPoint : transform;
+        StartCoroutine(CompleteGift());
 
         _isItemInside = true;
         _storedItems.Add(item);
@@ -107,5 +109,12 @@ public class GiftBox : MonoBehaviour, IInteractable
             yield return null;
         }
         lid.localRotation = to;
+    }
+
+    private IEnumerator CompleteGift()
+    {
+        vfxGraphSuccess.SetActive(true);
+        yield return new WaitForSeconds(2f);
+        vfxGraphSuccess.SetActive(false);
     }
 }
